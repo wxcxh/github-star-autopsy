@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GitHub 爆火复盘</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-label="GitHub 爆火复盘工作台">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">GitHub 爆火复盘</p>
+            <h1>看懂一个开源项目为什么突然涨星。</h1>
+          </div>
+          <a class="ghost-link" href="https://github.com" target="_blank" rel="noreferrer">打开 GitHub</a>
+        </header>
+
+        <form class="search-panel" id="autopsy-form">
+          <label for="repo-input">仓库地址</label>
+          <div class="input-row">
+            <input id="repo-input" name="repo" value="astral-sh/uv" autocomplete="off" spellcheck="false" placeholder="owner/repo 或 GitHub URL">
+            <button type="submit">开始分析</button>
+          </div>
+          <div class="controls">
+            <label>
+              <span>采样页数</span>
+              <input id="pages-input" type="number" min="1" max="30" value="5">
+            </label>
+            <label class="toggle">
+              <input id="hn-input" type="checkbox" checked>
+              <span>检索 Hacker News</span>
+            </label>
+          </div>
+        </form>
+
+        <section class="status" id="status" aria-live="polite">
+          输入仓库后开始复盘。建议配置 GITHUB_TOKEN，避免 GitHub API 限流。
+        </section>
+
+        <section class="summary-grid" id="summary-grid" hidden>
+          <article class="metric">
+            <span>总 Stars</span>
+            <strong id="metric-stars">-</strong>
+          </article>
+          <article class="metric">
+            <span>采样 24 小时</span>
+            <strong id="metric-24h">-</strong>
+          </article>
+          <article class="metric">
+            <span>爆发倍数</span>
+            <strong id="metric-spike">-</strong>
+          </article>
+          <article class="metric">
+            <span>最高置信度</span>
+            <strong id="metric-confidence">-</strong>
+          </article>
+        </section>
+
+        <section class="report-layout" id="report" hidden>
+          <article class="panel verdict-panel">
+            <div class="panel-heading">
+              <span>复盘结论</span>
+              <a id="repo-link" href="#" target="_blank" rel="noreferrer">打开仓库</a>
+            </div>
+            <h2 id="repo-name">-</h2>
+            <p id="repo-description"></p>
+            <p class="verdict" id="verdict-text"></p>
+            <div class="tags" id="topic-tags"></div>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="panel-heading">
+              <span>Star 增长时间线</span>
+              <span id="sample-note"></span>
+            </div>
+            <div class="chart" id="star-chart" aria-label="Daily sampled stars chart"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <span>可能触发因素</span>
+            </div>
+            <div class="event-list" id="trigger-list"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <span>可复用打法</span>
+            </div>
+            <ul class="playbook" id="playbook-list"></ul>
+          </article>
+
+          <article class="panel wide">
+            <div class="panel-heading">
+              <span>附近事件</span>
+            </div>
+            <div class="event-columns">
+              <div>
+                <h3>版本发布</h3>
+                <div class="event-list" id="release-list"></div>
+              </div>
+              <div>
+                <h3>README</h3>
+                <div class="event-list" id="readme-list"></div>
+              </div>
+              <div>
+                <h3>Hacker News</h3>
+                <div class="event-list" id="hn-list"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

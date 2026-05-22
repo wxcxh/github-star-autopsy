@@ -1,0 +1,27 @@
+{
+  "name": "github-star-autopsy",
+  "version": "0.1.0",
+  "description": "看懂一个 GitHub 开源项目为什么突然涨星。",
+  "type": "module",
+  "bin": {
+    "github-star-autopsy": "./bin/star-autopsy.js",
+    "star-autopsy": "./bin/star-autopsy.js"
+  },
+  "scripts": {
+    "dev": "node ./server.js",
+    "start": "node ./bin/star-autopsy.js",
+    "check": "node --check ./bin/star-autopsy.js && node --check ./server.js && node --check ./src/autopsy.js && node --check ./src/github.js && node --check ./src/hackernews.js && node --check ./src/report.js"
+  },
+  "keywords": [
+    "github",
+    "stars",
+    "analytics",
+    "open-source",
+    "growth"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
